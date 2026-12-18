@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prom Queen Showdown</title>
+
+    <style>
+        body {
+            background-color: #ffe6f0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+        h1 {
+            color: #d63384;
+            font-size: 40px;
+        }
+        p {
+            font-size: 18px;
+        }
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        button {
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        button:hover {
+            background-color: #a61e65;
+        }
+        #result {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+
+</head>
+<body>
+    
+<div class="game-box">
+        <div id="introduction">
+            <h1>Prom Queen Showdown👑</h1>
+            <p>It's prom season, and this year you have your eyes set on the crown. But winning wont be easy. You need the perfect look, the right attitude, and a little bit of luck</p>
+            <p>Your biggest rival is Ava, who is also aiming for the crown. Every decision you make tonight could change your fate</p>
+            <h3>Do you think you have what it takes to win the crown?</h3>
+            <button onclick="startGame()">Let's Start</button>
+        </div>
+        <div id="question1" class="hidden">
+            <h2>Your Outfit</h2>
+            <p>What color dress will you wear to the prom?</p>
+                <button onclick="chooseDress('pink')">Pink</button>
+                <button onclick="chooseDress('blue')">Blue</button>
+                <button onclick="chooseDress('yellow')">Yellow</button>
+                <button onclick="chooseDress('silver')">Silver</button>
+        </div>
+        <div id="question2" class="hidden">
+            <h2>Time to do your hair!💇🏽‍♀️</h2>
+            <p>Which hairstyle will you choose for the prom?</p>
+                <button onclick="chooseHair('updo')">High Bun</button>
+                <button onclick="chooseHair('curls')">Curls</button>
+                <button onclick="chooseHair('bun')">Low Bun</button>
+</div>
+<div id="question3" class="hidden">
+            <h2>Makeup Time!💄</h2>
+            <p>Which makeup look will you go for at the prom?</p>
+                <button onclick="chooseMakeup('natural')">Natural</button>
+                <button onclick="chooseMakeup('soft glam')">SoftGlam</button>
+                <button onclick="chooseMakeup('full glam')">Full Glam</button>
+        </div>
+        <div id="question4" class="hidden">
+            <h2>Uh oh... It's Ava</h2>
+            <p>You arrive at prom, but you immediately notice that Ava is getting all the attention. She walks over and makes a comment on your outfit. How will you respond?</p>
+                <button onclick="chooseAva('confident')">Confident</button>
+                <button onclick="chooseAva('ignore')">Ignore</button>
+                <button onclick="chooseAva('confront')">Confront Her</button>
+        </div>
+        <div id="storyScreen" class="hidden">
+            <h2 id="storyTitle"></h2>
+            <p id="storyText"></p>
+            <button id="continueButton" onclick="continueGame()">Continue</button>
+        </div>
+<div id="ending" class="hidden">
+    <h1 id="endingTitle"></h1>
+    <p id="endingText"></p>
+    <button id="continueButton" onclick="continueGame()">Continue</button>
+    </div>
+
+</div>
+
+    <script>
+        let score = 0;
+        let dressChoice ="";
+        let hairChoice ="";
+        let makeupChoice ="";
+        let avaChoice ="";
+
+        let nextQuestion = "";
+
+        function hideAll () {
+            document.getElementById("introduction").style.display = "none";
+            document.getElementById("question1").style.display = "none";
+            document.getElementById("question2").style.display = "none";
+            document.getElementById("question3").style.display = "none";
+            document.getElementById("question4").style.display = "none";
+            document.getElementById("storyScreen").style.display = "none";
+            document.getElementById("ending").style.display = "none";
+        }
+function startGame() {
+    hideAll();
+    document.getElementById("question1").style.display = "block";
+}
+function showStory (title, text, next) {
+    hideAll();
+    document.getElementById("storyTitle").innerText = title;
+    document.getElementById("storyText").innerText = text;
+    nextQuestion = next;
+    document.getElementById("storyScreen").style.display = "block";
+}
+function continueGame() {
+    hideAll();
+    document.getElementById(nextQuestion).style.display = "block";
+}
+function chooseDress(color) {
+    dressChoice = color;
+    if (color === "pink") {
+        showStory(
+            "Pretty in Pink",
+            "You arrive feeling beautiful in pink. But you quickly notice everyone had the same idea.",
+            "question2");
+    }
+    else if (color === "blue") {
+        showStory(
+            "A Fashion Rivalry!",
+            "You walk in feeling confident in your blue dress but it doesn't take you long to realize Ava is in a dress similar ot yours making the competition even harder",
+        "question2");
+    }
+    else if (color === "yellow") {
+        score += 1;
+        showStory(
+            "Center of Attention",
+            "You enter ina bright yellow dress you're sure no one else has. Everyone turns and looks. You definitely stand out",
+        "question2");
+    }
+    else if (color === "silver") {
+        score += 1;
+        showStory(
+            "Shining Bright",
+            "You enter in a silver dress that catches the light. Everyone is impressed by your elegant choice.",
+        "question2");
+    }
+}
+function continueGame() {
+    hideAll();
+    document.getElementById(nextQuestion).style.display = "block";
+}
+
+function chooseHair(style) {
+    hairChoice = style;
+    if (style === "updo") {
+        score += 1;
+        showStory(
+            "Classy",
+            "You choose an updo, giving you a classic and elegant look.",
+        "question3");
+    }
+    else if (style === "curls") {
+        score += 1;
+        showStory(
+            "The Perfect Curls",
+            "Your voluminous curls give you a playful and glamorous look. Your hairstyle adds just the right amount of drama to your look",
+        "question3");
+    }
+    else if (style === "bun") {
+        showStory(
+            "Sleek and Sophisticated",
+            "Your bun gives you a sleek and sophisticated look.",
+        "question3");
+    }
+}
+
+
+function chooseMakeup(style) {
+    makeupChoice = style;
+    if (style === "natural") {
+        showStory(
+            "Natural Beauty",
+            "Natural Beauty","Less is more with a natural makeup look. You still look beautifull and feel like yourself",
+        "question4");
+    }
+    else if (style === "soft glam") {
+        score += 1;
+        showStory(
+            "Soft Glam",
+            "Your soft glam gives you the perfect glow. Your look is balances and camera ready",
+        "question4");
+    }
+    else if (style === "full glam") {
+        score += 1;
+        showStory(
+            "Full Glam",
+            "Your full glam look is bold and dramatic, making you the center of attention.",
+        "question4");
+    }
+}
+
+
+function chooseAva(choice) {
+    avaChoice = choice;
+    if (choice === "confident") {
+        score += 1;
+        showStory(
+            "Kill them with Kindness",
+            "You smile and compliment Ava instead of getting into an argument. She was surprised and people noticed how you handled the situation.",
+        "ending");
+    }
+    else if (choice === "ignore") {
+        showStory(
+            "Ignoring Ava",
+            "You choose to ignore Ava, avoiding any confrontation. People notice your composed demeanor.",
+        "ending");
+    }
+    else if (choice === "confront") {
+        score -= 1;
+        showStory(
+            "A little Drama!🔥",
+            "You choose to confront Ava directly, addressing the issue head-on. People notice your boldness.",
+        "ending");
+    }
+}
+
+
+function continueGame() {
+    console.log("Next Question is: " + nextQuestion);
+    hideAll();
+    if (nextQuestion === "ending") {
+        showEnding();
+    }
+    else {
+        document.getElementById(nextQuestion).style.display = "block";
+    }
+}
+
+
+function showEnding() {
+    hideAll();
+    let title = "";
+    let story = "";
+    if (score >=3) {
+        title = "Congratulations! You were voted Prom Queen";
+        story = "The votes are in, a you hear your name announced. You are called to the stage and crowned Prom Queen.";
+    }
+    else if (score >=1) {
+        title = "Its a Tie";
+        story = "The votes are counted an its a tie. You and Ava are expected to share the title but she gets to the stage first and immediately puts the crown on, pushing you aside"
+    }
+    else {
+        title = "You Didn't Win";
+        story = "The votes are counted and you didn't win. Ava is crowned Prom Queen.";
+    }
+    document.getElementById("endingTitle").innerText = title;
+    document.getElementById("endingText").innerText = story;
+    document.getElementById("ending").style.display = "block";
+}
+function restartGame() {
+    score = 0;
+    dressChoice = "";
+    hairChoice = "";
+    makeupChoice = "";
+    avaChoice = "";
+
+    hideAll();
+    document.getElementById("question1").style.display = "block";
+}
+    </script>
+</body>
+</html>
